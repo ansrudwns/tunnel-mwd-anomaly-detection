@@ -8,6 +8,27 @@ Tunnel MWD 데이터와 RMR 변화를 활용해 지반 위험 구간을 추정�
 
 터널 천공 장비에서 수집되는 MWD(Measurement While Drilling) 신호는 굴진 중 지반 상태 변화를 간접적으로 반영합니다. 이 프로젝트에서는 천공 속도, 회전 압력, 피드 압력 등의 시계열 데이터를 이용해 이상 구간을 탐지하고, RMR 값의 저하 구간을 위험 구간의 proxy label로 삼아 모델 성능을 비교했습니다.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  A["MWD drilling signals"] --> B["Preprocessing"]
+  R["RMR records"] --> C["RMR decrease intervals"]
+  B --> D["Feature selection"]
+  D --> E["Standard scaling"]
+  E --> F{"Anomaly model"}
+  F --> G["Isolation Forest"]
+  F --> H["LOF"]
+  F --> I["One-Class SVM"]
+  G --> J["Risk interval extraction"]
+  H --> J
+  I --> J
+  J --> K["Merge and filter intervals"]
+  C --> L["Depth-bin evaluation"]
+  K --> L
+  L --> M["Precision / Recall / F1 / OMC"]
+```
+
 ## What This Repository Shows
 
 - 현장 MWD 데이터를 분석 가능한 형태로 전처리하는 흐름
