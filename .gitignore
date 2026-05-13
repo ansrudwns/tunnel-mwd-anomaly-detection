@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Private research data
+data/
+raw_data/
+private_data/
+*.xlsx
+*.xls
+*.csv
+
+# Large or non-public research artifacts
+*.pdf
+*.hwp
+*.hwpx
+*.pptx
+*.docx
+
+# Generated outputs
+outputs/
+results/raw/
+figures/raw/
